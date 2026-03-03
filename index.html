@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musa Salihu Danlami · PhD · Energy & Chemical Engineer</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f4f7fb;
+            color: #1e2b3c;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px -10px rgba(0,20,40,0.15);
+            overflow: hidden;
+        }
+        /* header / hero */
+        .hero {
+            background: linear-gradient(145deg, #0b2a48 0%, #123b66 100%);
+            color: white;
+            padding: 2.5rem 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .hero h1 span {
+            font-size: 1.4rem;
+            font-weight: 400;
+            display: block;
+            color: #bdd3f0;
+            margin-top: 0.4rem;
+        }
+        .hero-affil {
+            background: rgba(255,255,255,0.1);
+            padding: 1.2rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            text-align: center;
+        }
+        .hero-affil i {
+            margin-right: 10px;
+            color: #ffd966;
+        }
+        .hero-affil .uni {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .hero-affil .dept {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .contact-bar {
+            background: #eef3fa;
+            padding: 0.8rem 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #d0ddee;
+        }
+        .contact-bar i {
+            color: #0b2a48;
+            width: 1.6rem;
+        }
+        .contact-bar a {
+            color: #1e3a6b;
+            text-decoration: none;
+            border-bottom: 1px dotted transparent;
+        }
+        .contact-bar a:hover {
+            border-bottom-color: #1e3a6b;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            padding: 0.8rem 3rem;
+            gap: 2rem;
+            border-bottom: 1px solid #e0e9f2;
+        }
+        nav a {
+            color: #1e3a6b;
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        nav a:hover {
+            color: #0b2a48;
+            border-bottom: 2px solid #0b2a48;
+        }
+        main {
+            padding: 2.5rem 3rem;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            border-left: 6px solid #1e6f9f;
+            padding-left: 1.2rem;
+            margin: 2.5rem 0 1.5rem 0;
+            color: #0b2a48;
+        }
+        h2:first-of-type {
+            margin-top: 0;
+        }
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin: 1.8rem 0 0.8rem;
+            color: #1e3a6b;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .card {
+            background: #f9fcff;
+            border-radius: 20px;
+            padding: 1.6rem;
+            border: 1px solid #dde9f5;
+            transition: 0.2s;
+        }
+        .card:hover {
+            border-color: #8bb9dc;
+            background: white;
+        }
+        .badge {
+            display: inline-block;
+            background: #e1ecf9;
+            color: #0b2a48;
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            margin-right: 0.4rem;
+            margin-bottom: 0.4rem;
+        }
+        .exp-item {
+            margin-bottom: 2rem;
+        }
+        .exp-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #003057;
+        }
+        .exp-meta {
+            color: #3c5a7f;
+            font-weight: 500;
+            margin: 0.2rem 0 0.5rem;
+            font-size: 0.9rem;
+        }
+        .exp-meta i {
+            margin-right: 0.3rem;
+        }
+        .exp-desc {
+            list-style: none;
+        }
+        .exp-desc li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.4rem;
+            position: relative;
+        }
+        .exp-desc li:before {
+            content: "▹";
+            color: #1e6f9f;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .pub-item {
+            border-bottom: 1px dashed #cbd6e4;
+            padding: 0.8rem 0;
+        }
+        .pub-authors {
+            font-weight: 300;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+        .pub-venue {
+            font-size: 0.85rem;
+            color: #2f4f73;
+        }
+        .btn-doi {
+            background: none;
+            border: 1px solid #1e6f9f;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            color: #1e6f9f;
+            text-decoration: none;
+            margin-left: 0.5rem;
+        }
+        .btn-doi:hover {
+            background: #1e6f9f;
+            color: white;
+        }
+        .skill-tag {
+            background: #0b2a48;
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+        .compact-list {
+            columns: 2;
+            column-gap: 2rem;
+        }
+        .compact-list li {
+            break-inside: avoid;
+            margin-bottom: 0.5rem;
+        }
+        footer {
+            background: #e9f0f8;
+            padding: 2rem 3rem;
+            text-align: center;
+            color: #2a4b77;
+            font-size: 0.9rem;
+            border-top: 1px solid #bdd1e8;
+        }
+        @media (max-width: 800px) {
+            .hero { flex-direction: column; text-align: center; padding: 2rem; }
+            .hero-affil { margin-top: 1.5rem; width: 100%; }
+            .contact-bar { flex-direction: column; gap: 0.5rem; padding: 1rem 2rem; }
+            nav { justify-content: center; padding: 0.8rem 1rem; gap: 1rem; }
+            main { padding: 2rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .compact-list { columns: 1; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HERO SECTION with Newcastle affiliation prominently displayed -->
+    <div class="hero">
+        <div>
+            <h1>Musa Salihu Danlami <span>PhD, CEng, R.Eng. (R74079)</span></h1>
+            <div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.8rem;">
+                <span class="badge" style="background:#ffd966; color:#0b2a48;"><i class="fas fa-briefcase"></i> SITP Coordinator, ND Western</span>
+                <span class="badge" style="background:#bdd3f0; color:#0b2a48;"><i class="fas fa-flask"></i> 20+ years academia & industry</span>
+            </div>
+        </div>
+        <div class="hero-affil">
+            <i class="fas fa-university fa-2x"></i>
+            <div class="uni">Newcastle University · UK</div>
+            <div class="dept"><i class="fas fa-user-graduate"></i> Affiliate, Department of Chemical Engineering & Advanced Materials</div>
+            <div style="margin-top: 0.5rem; font-size:0.85rem;">NE1 7RU, Newcastle upon Tyne</div>
+        </div>
+    </div>
+
+    <!-- CONTACT BAR (live details) -->
+    <div class="contact-bar">
+        <div><i class="fas fa-envelope"></i> <a href="mailto:musasalihu@ndwestern.com">musasalihu@ndwestern.com</a> / <a href="mailto:mussanaga@gmail.com">mussanaga@gmail.com</a></div>
+        <div><i class="fas fa-phone-alt"></i> +234 803 994 1995 | +234 805 507 6167</div>
+        <div><i class="fab fa-whatsapp"></i> +44 7546 381121</div>
+        <div><i class="fas fa-map-marker-alt"></i> Lagos / Lokoja, Nigeria</div>
+    </div>
+
+    <!-- STICKY NAV -->
+    <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#grants">Grants & awards</a>
+        <a href="#contact">Referees</a>
+    </nav>
+
+    <main>
+        <!-- ========== ABOUT / SUMMARY ========= -->
+        <section id="about">
+            <h2><i class="fas fa-user-circle" style="margin-right: 12px;"></i> Professional profile</h2>
+            <div class="card" style="font-size:1.05rem;">
+                <p>A seasoned PhD-level Engineer and Programme Leader with over 20 years of combined experience in academia, research, and the oil & gas industry. Proven leader who successfully won and delivered a multi‑stakeholder research grant in the UK (“Process Intensification of Biodiesel Production from Algae through Foam Flotation”). Currently excelling as SITP Programme Coordinator at ND Western, managing a $5M annual budget and leading intensive training of technical graduates to build a high‑performance local workforce, directly supporting Nigerian Content Development.</p>
+                <p style="margin-top:1rem;"><strong>Core competencies:</strong> Programme & Project Management · Budget & Cost leadership · Stakeholder & Government relations (NCDMB, PTDF, FUPRE) · Curriculum development · Strategic planning · HSE (Zero incident record).</p>
+                <div style="margin-top:1rem;">
+                    <span class="skill-tag">Process intensification</span>
+                    <span class="skill-tag">Biofuels & CCUS</span>
+                    <span class="skill-tag">EOR & reservoir simulation</span>
+                    <span class="skill-tag">Materials for energy</span>
+                    <span class="skill-tag">Team leadership</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EXPERIENCE (recent) ========= -->
+        <section id="experience">
+            <h2><i class="fas fa-briefcase" style="margin-right: 12px;"></i> Professional experience</h2>
+            <div class="exp-item">
+                <div class="exp-title">SITP Programme Coordinator</div>
+                <div class="exp-meta"><i class="fas fa-building"></i> ND Western Ltd, Warri · April 2024 – present</div>
+                <ul class="exp-desc">
+                    <li>Orchestrate end‑to‑end delivery of Special Intensive Training Programme (SITP/1 & SITP/2) aligned with ND Western strategy and Nigerian Content requirements.</li>
+                    <li>Directly mentor and line‑supervise 10 graduate trainees on company payroll; administer appraisals ensuring >80% scores for contract renewal.</li>
+                    <li>Interface with NUIS, NCDMB, PTDF, OPITO, City & Guilds, and JV partners; maintain accreditation and industry relevance.</li>
+                    <li>Manage $5M annual cost centre and a large asset portfolio (apartments, labs, IT complexes, libraries).</li>
+                    <li>Lead a diverse team of 23 lecturers, advisers, librarians, and technical officers; zero HSE incident record.</li>
+                </ul>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <span class="badge">2023–2024</span>
+                    <strong>Head of Research & Grant Committee</strong> – Bayero University Kano<br>
+                    <small>Secured ECOWAS Special Intervention Fund (ESIF) for Off‑Grid Solar Facility installation.</small>
+                </div>
+                <div class="card">
+                    <span class="badge">2021–2023</span>
+                    <strong>Senior Lecturer</strong> – Bayero University Kano (Chemical & Petroleum Engineering)
+                </div>
+                <div class="card">
+                    <span class="badge">2015–2021</span>
+                    <strong>Lecturer I & II / Assistant Lecturer</strong> – Kwara State University (Materials Science & Engineering)
+                </div>
+                <div class="card">
+                    <span class="badge">2010–2013</span>
+                    <strong>Engineer II</strong> – NESREA, Kano
+                </div>
+                <div class="card">
+                    <span class="badge">2005–2010</span>
+                    <strong>Educator / NYSC</strong> – Al-Ansar Schools, Lokoja & Government Secondary School, Kubacha
+                </div>
+                <div class="card">
+                    <span class="badge">2003–2004</span>
+                    <strong>Trainee Chemical Engineer (SWEP)</strong> – NNPC, Abuja
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EDUCATION & AFFILIATION ========= -->
+        <section>
+            <h2><i class="fas fa-graduation-cap" style="margin-right: 12px;"></i> Education & qualifications</h2>
+            <div class="grid-2" style="margin-bottom: 2rem;">
+                <div>
+                    <ul style="list-style: none;">
+                        <li><i class="fas fa-check-circle" style="color:#1e6f9f;"></i> <strong>PhD Sustainable Chemical Engineering</strong> – Newcastle University, UK (2021)</li>
+                        <li><i class="fas fa-check-circle" style="color:#1e6f9f;"></i> <strong>PhD Oil & Gas Engineering</strong> – China University of Geosciences, Wuhan (2018)</li>
+                        <li><i class="fas fa-check-circle" style="color:#1e6f9f;"></i> <strong>M.Eng. Environmental Chemical Engineering</strong> – CUG, China (2012)</li>
+                        <li><i class="fas fa-check-circle" style="color:#1e6f9f;"></i> <strong>B.Eng. Chemical Engineering</strong> – FUT Minna (2004)</li>
+                        <li><i class="fas fa-check-circle" style="color:#1e6f9f;"></i> 'A' Levels (Maths, Physics, Chemistry) – Abubakar Tatari Ali Poly, Bauchi (1999)</li>
+                    </ul>
+                </div>
+                <div class="card" style="background:#e3effa;">
+                    <i class="fas fa-building-columns" style="font-size: 1.8rem; color:#0b2a48;"></i>
+                    <p style="font-weight: 600; margin:0.5rem 0 0;">Affiliate, Department of Chemical Engineering & Advanced Materials</p>
+                    <p>Newcastle University, NE1 7RU, UK. (PhD supervisor: Prof. Adam Harvey)</p>
+                    <p style="margin-top:0.5rem;"><i class="fas fa-globe"></i> Ongoing collaboration in process intensification & bioenergy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== RESEARCH FOCUS ========= -->
+        <section id="research">
+            <h2><i class="fas fa-microscope"></i> Research focus & technical expertise</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 style="margin-top:0;">🌱 Sustainable energy & biofuels</h3>
+                    <p>Process intensification (foam flotation columns) for biodiesel from microalgae; heterogeneous catalysis (zeolites) for transesterification of waste cooking oil.</p>
+                </div>
+                <div class="card">
+                    <h3 style="margin-top:0;">🛢️ Enhanced Oil Recovery (EOR)</h3>
+                    <p>Numerical modelling of thermal EOR (heavy oil, high‑pour‑point); fractal reservoir characterisation; simulation of solute transport in aquifers.</p>
+                </div>
+                <div class="card">
+                    <h3 style="margin-top:0;">🌍 CCUS & environment</h3>
+                    <p>Carbon capture, utilisation and storage; subsurface contaminant transport; produced water management.</p>
+                </div>
+                <div class="card">
+                    <h3 style="margin-top:0;">⚙️ Materials for energy</h3>
+                    <p>Corrosion control, polymer composites reinforced with agricultural waste, functionally graded materials.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== KEY PROJECTS & LEADERSHIP ========= -->
+        <section>
+            <h2><i class="fas fa-tasks"></i> Key administrative & leadership roles</h2>
+            <ul class="compact-list" style="list-style: none;">
+                <li><i class="fas fa-caret-right" style="color:#1e6f9f;"></i> SITP Coordinator, ND Western (2024– )</li>
+                <li><i class="fas fa-caret-right" style="color:#1e6f9f;"></i> Head, Research & Grant Committee, BUK (2023–2024)</li>
+                <li><i class="fas fa-caret-right" style="color:#1e6f9f;"></i> Technical Partner, E10 Biofuel Project (NMPDRA, 2024– )</li>
+                <li><i class="fas fa-caret-right" style="color:#1e6f9f;"></i> SIWES Coordinator, BUK & KWASU</li>
+                <li><i class="fas fa-caret-right" style="color:#1e6f9f;"></i> Departmental Coordinator, IPCE, KWASU</li>
+                <li><i class="fas fa-caret-right" style="color:#1e6f9f;"></i> Level Adviser (300L & 400L) Materials Science, KWASU</li>
+                <li><i class="fas fa-caret-right" style="color:#1e6f9f;"></i> Member, R&D Program – Federal Ministry of Science & Technology</li>
+                <li><i class="fas fa-caret-right" style="color:#1e6f9f;"></i> Engineering School Board member, KWASU</li>
+            </ul>
+        </section>
+
+        <!-- ========== SELECTED PROJECT SUPERVISION / COMMUNITY ========= -->
+        <div class="grid-2">
+            <div>
+                <h3><i class="fas fa-users"></i> Project supervision (highlights)</h3>
+                <ul style="list-style: none; padding-left:0;">
+                    <li><i class="fas fa-angle-right"></i> AI for corrosion detection on steels</li>
+                    <li><i class="fas fa-angle-right"></i> Composites from waste PET & agricultural fibres (sawdust, bean shells, coconut husk)</li>
+                    <li><i class="fas fa-angle-right"></i> Biodiesel from algae & waste cooking oil (zeolite catalysts)</li>
+                    <li><i class="fas fa-angle-right"></i> Biogas from cow manure</li>
+                    <li><i class="fas fa-angle-right"></i> Green corrosion inhibitors (banana leaf extract)</li>
+                    <li><i class="fas fa-angle-right"></i> Urea plant design (100,000 kg/day)</li>
+                    <li><i class="fas fa-angle-right"></i> Production forecasting & decline curve analysis</li>
+                </ul>
+            </div>
+            <div>
+                <h3><i class="fas fa-hand-holding-heart"></i> Community development</h3>
+                <ul style="list-style: none;">
+                    <li><i class="fas fa-school"></i> Rehabilitation of Ejidongari police station & classrooms (May 2022)</li>
+                    <li><i class="fas fa-faucet"></i> Portable water for Special Needs School, Bode Saadu (Oct 2022)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========== PUBLICATIONS (from CV + ORCID) ========= -->
+        <section id="publications">
+            <h2><i class="fas fa-file-alt"></i> Selected publications</h2>
+            <h3>Journal articles</h3>
+            <div class="pub-item"><strong>China’s energy status: A critical look at fossils and renewable options</strong> <span class="pub-authors">Danlami MS, Tang Z, Omeiza IA, Habib M</span> <span class="pub-venue">Renewable and Sustainable Energy Reviews, 2018</span> <a href="#" class="btn-doi">DOI 10.1016/j.rsr.2017.06.036</a></div>
+            <div class="pub-item"><strong>Optimizing oil and gas field management through a fractal reservoir study model</strong> <span class="pub-authors">Habib M, Yao G, Xie C, Danlami MS et al.</span> <span class="pub-venue">J Petrol Explor Prod Technol, 2017</span> <a href="#" class="btn-doi">DOI 10.1007/s13202-016-0252-8</a></div>
+            <div class="pub-item"><strong>An inversion of reservoir properties based on a concurrent modeling approach: the case of a West African reservoir</strong> <span class="pub-authors">Habib M, Charles SP, Yao G, Danlami MS et al.</span> <span class="pub-venue">J Petrol Explor Prod Technol, 2016</span> <a href="#" class="btn-doi">DOI 10.1007/s13202-016-0236-8</a></div>
+            <div class="pub-item"><strong>Production of High-Efficiency Alternative Biodiesel ... using Y-Type Zeolite</strong> <span class="pub-authors">Abdul-Kader HA, Shakor ZM, Al-Zaidi BY, Danlami MS</span> <span class="pub-venue">Eng Technol J, 2023</span></div>
+            <div class="pub-item"><strong>Biodiesel production through acid catalyst in situ reactive extraction of Chlorella Vulgaris foamate</strong> <span class="pub-authors">Al-Humairi ST, Lee JGM, Danlami MS, Harvey AP</span> <span class="pub-venue">Energies, May 2022</span></div>
+            <div class="pub-item"><strong>A novel analytical model of solute transport in a layered aquifer system</strong> <span class="pub-authors">Shi W, Wang Q, Danlami MS</span> <span class="pub-venue">Environ Sci Pollut Res, 2022</span></div>
+            <div style="margin:0.5rem 0 1rem;"><em>* full list includes 10+ journal papers and 11 conference proceedings (see CV).</em></div>
+
+            <h3>Conference proceedings (selection)</h3>
+            <ul style="list-style: none;">
+                <li><i class="fas fa-file-powerpoint"></i> “Methanol concentration as a basis for biodiesel production in a foam column” – PIG meeting, Newcastle 2019</li>
+                <li><i class="fas fa-file-powerpoint"></i> “Combined Harvesting and Oil Extraction of Algae ... Foam Column” – WCCE 10, Barcelona 2017</li>
+                <li><i class="fas fa-file-powerpoint"></i> “Reducing Methanol to Oil Ratio ... Cost‑Effective Biofuels” – National Biodiesel Conf, San Diego 2017</li>
+                <li><i class="fas fa-file-powerpoint"></i> “Selecting the Most Appropriate EOR: case study Liaohe oilfield” – ICSAE 2016, IEEE DOI 10.1109/ICSAE.2016.7810229</li>
+            </ul>
+        </section>
+
+        <!-- ========== GRANTS & AWARDS ========= -->
+        <section id="grants">
+            <h2><i class="fas fa-trophy"></i> Grants & awards</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>🎓 Scholarships</h3>
+                    <ul>
+                        <li>Next Generation Scientist for Biodiesel (San Diego, 2015)</li>
+                        <li>PTDF PhD scholarship (Nigeria, 2015)</li>
+                        <li>China Scholarship Council (PhD & Master, 2010–2017)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>💰 Research grants</h3>
+                    <ul>
+                        <li>ECOWAS special intervention fund (ESIF) – Off‑Grid Solar Facility, BUK (Jan 2024)</li>
+                        <li>SUPERGEN Bioenergy Hub – mobility & conference grants (2016–2019)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MEMBERSHIPS & REFEREES ========= -->
+        <section id="contact">
+            <h2><i class="fas fa-id-card"></i> Professional memberships & referees</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:2rem;">
+                <div style="flex:1;">
+                    <h3>Memberships</h3>
+                    <p>MNSE, COREN (R.74079), SPE, SEG, AIChE, American Chemical Society, ESBES, International Association for Carbon Capture (Senior Member).</p>
+                </div>
+                <div style="flex:1;">
+                    <h3>Referees</h3>
+                    <ul style="list-style: none;">
+                        <li><strong>Engr. Victor Udora</strong> – MD/CEO Restov Consulting, Lagos <br><a href="mailto:restov.consulting@gmail.com">restov.consulting@gmail.com</a></li>
+                        <li><strong>Prof. Mukhtar Abdulkadir</strong> – Chem. Eng., FUT Minna <br><a href="mailto:mukhau@futminna.edu.ng">mukhau@futminna.edu.ng</a></li>
+                        <li><strong>Prof. Adam Harvey</strong> – Newcastle University, UK <br><a href="mailto:adam.harvey@newcastle.ac.uk">adam.harvey@newcastle.ac.uk</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top:2rem; background:#f0f5fb; border-radius: 2rem; padding:1.2rem;">
+                <i class="fas fa-language"></i> <strong>Languages:</strong> English, Hausa, Chinese, Arabic, Yoruba, Oworo, Nupe, Bass‑Nge, Egbura, Ebira, Igala & Fulfulde.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <i class="fas fa-copyright"></i> Musa Salihu Danlami — Last updated March 2026. Data from CV (Sep 2024) & ORCID profile.<br>
+        Department of Chemical Engineering & Advanced Materials, Newcastle University, NE1 7RU, UK.
+    </footer>
+</div>
+<!-- small toggle for ORCID extra: included publication DOIs and PhD years -->
+</body>
+</html>
